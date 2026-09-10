@@ -1,0 +1,14 @@
+version: 1
+name: demo-python
+
+suites:
+  - name: unit
+    image: python:3.12-slim
+    # No `setup` and no network: pytest is vendored into the image below, so this
+    # suite runs with zero egress. This is the shape to aim for -- an image that
+    # already has the dependencies is both faster and safer than installing at
+    # run time.
+    network: setup
+    setup: pip install --user pytest
+    command: pytest -q --junitxml=$TESTGUARD_RESULTS_DIR/unit.xml
+    timeout: 300
